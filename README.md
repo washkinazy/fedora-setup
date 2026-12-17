@@ -129,15 +129,16 @@ already-installed packages. If a bound source is unavailable, DNF cannot fall
 back to another repository for that package; an update may leave it installed
 without upgrading it.
 
-- Detected NVIDIA hardware selects RPM Fusion's `akmod-nvidia-open`,
+- Detected NVIDIA hardware selects RPM Fusion's `akmod-nvidia` (automatically selects the open
+  module on supported hardware),
   `xorg-x11-drv-nvidia`, and `xorg-x11-drv-nvidia-cuda` (driver compute utilities
   and persistence daemon, not the CUDA toolkit), with `akmods` and
-  `kernel-devel-matched` for module builds. The narrow `rpmfusion-nonfree-nvidia-driver`
-  repository is supplied by `fedora-workstation-repositories` and enabled before installation.
+  `kernel-devel-matched` for module builds. The full `rpmfusion-nonfree` and
+  `rpmfusion-nonfree-updates` repositories are enabled before installation.
   Existing drivers and the old CUDA repository must be removed manually before migration.
 - Development selects VSCodium from its repository and Zed from Terra.
 - Hyprland selects its COPR. Niri itself comes from Fedora.
-- Wayland session extras (`uwsm`, `sway-audio-idle-inhibit`) require Terra.
+- Wayland sessions select `uwsm` from Terra.
 - The default font selection requires Terra.
 - Gaming selects native `steam` and the `rpmfusion-nonfree-steam` repository
   supplied by `fedora-workstation-repositories`. Steam is not selected as a Flatpak.

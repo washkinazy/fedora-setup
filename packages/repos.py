@@ -64,10 +64,14 @@ REPOS = {
             ),
         ],
     },
-    "rpmfusion_nonfree_nvidia": {
-        "kind": "builtin",
-        "id": "rpmfusion-nonfree-nvidia-driver",
-        "prerequisites": ["fedora-workstation-repositories"],
+    "rpmfusion_nonfree": {
+        "kind": "rpm",
+        "id": "rpmfusion-nonfree",
+        "siblings": ["rpmfusion-nonfree-updates"],
+        "install": (
+            "https://mirrors.rpmfusion.org/nonfree/fedora/"
+            "rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+        ),
     },
 }
 

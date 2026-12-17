@@ -72,6 +72,8 @@ class RepositorySelectionTests(unittest.TestCase):
 
     def test_enabled_source_converges_and_unrelated_repo_is_untouched(self):
         self.read_states.return_value = {
+            "rpmfusion-nonfree": "enabled",
+            "rpmfusion-nonfree-updates": "enabled",
             "rpmfusion-nonfree-nvidia-driver": "enabled",
             "cuda-fedora44-x86_64": "disabled",
             "gitlab.com_paulcarroty_vscodium_repo": "enabled",
@@ -81,12 +83,16 @@ class RepositorySelectionTests(unittest.TestCase):
         self.assertEqual(self.commands(), [])
 
     def test_existing_disabled_source_is_enabled_not_registered(self):
-        self.read_states.return_value = {"rpmfusion-nonfree-nvidia-driver": "disabled"}
+        self.read_states.return_value = {
+            "rpmfusion-nonfree": "disabled",
+            "rpmfusion-nonfree-updates": "disabled",
+        }
         repos.install_packages(name="NVIDIA", packages=NVIDIA)
         self.assertEqual(
             self.commands(),
             [
-                "dnf config-manager setopt rpmfusion-nonfree-nvidia-driver.enabled=1",
+                "dnf config-manager setopt rpmfusion-nonfree.enabled=1 "
+                "rpmfusion-nonfree-updates.enabled=1",
                 "dnf makecache --refresh",
             ],
         )
@@ -97,15 +103,15 @@ class RepositorySelectionTests(unittest.TestCase):
         self.assertEqual(
             self.commands(),
             [
-                "dnf config-manager setopt rpmfusion-nonfree-nvidia-driver.enabled=1",
+                "dnf install -y https://mirrors.rpmfusion.org/nonfree/fedora/"
+                "rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm",
                 "dnf makecache --refresh",
             ],
         )
         self.assertEqual(self.calls[-1][1]["packages"], NVIDIA)
-        self.assertEqual(self.calls[1][1]["packages"], ["fedora-workstation-repositories"])
         self.assertEqual(
             set(NVIDIA),
-            {"xorg-x11-drv-nvidia", "akmod-nvidia-open", "xorg-x11-drv-nvidia-cuda"},
+            {"xorg-x11-drv-nvidia", "akmod-nvidia", "xorg-x11-drv-nvidia-cuda"},
         )
         self.calls.clear()
         repos.install_packages(name="NVIDIA again", packages=NVIDIA)

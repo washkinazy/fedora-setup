@@ -52,6 +52,7 @@ if "nvidia" in gpu_vendors:
     install_packages(
         name="Install RPM Fusion NVIDIA driver and open kernel module",
         packages=NVIDIA,
+        latest=True,
     )
 
 # --- Logitech mouse resume fix ---

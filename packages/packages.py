@@ -115,7 +115,7 @@ def keyring_packages(fedora_major):
 
 NVIDIA = [
     "xorg-x11-drv-nvidia",
-    "akmod-nvidia-open",
+    "akmod-nvidia",
     "xorg-x11-drv-nvidia-cuda",
 ]
 
@@ -126,8 +126,6 @@ NVIDIA_BUILD_PACKAGES = ["kernel-devel-matched", "akmods"]
 
 WAYLAND_WM_COMMON = [
     "uwsm",
-    "sway-audio-idle-inhibit",
-    "swayidle",
     "gtklock",
     "SwayOSD",
     "mako",
@@ -136,10 +134,6 @@ WAYLAND_WM_COMMON = [
     "swaybg",
     "flameshot",
     "fuzzel",
-    "walker",
-    "elephant",
-    "elephant-desktopapplications",
-    "elephant-files",
     "fd-find",
     # Authentication & secrets
     "mate-polkit",
@@ -166,7 +160,6 @@ COSMIC = ["@cosmic-desktop"]
 
 NIRI = [
     "niri",
-    "vigil",
     "xwayland-satellite",
     "xdg-desktop-portal-gnome",
     *WAYLAND_WM_COMMON,
@@ -205,6 +198,7 @@ DESKTOP_APPS = [
     "p7zip",
     "p7zip-plugins",
     "perl-Image-ExifTool",
+    "par2cmdline",
     # Media & viewers & editors
     "okular",
     "kate",
@@ -225,6 +219,8 @@ DESKTOP_APPS = [
     "vlc",
     "rawtherapee",
     "darktable",
+    # Session tools
+    "vigil",
 ]
 
 SLACK_RPM_URL = "https://slack.com/api/desktop.latestRelease?arch=x64&variant=rpm&redirect=true"
@@ -311,9 +307,9 @@ PACKAGE_REPOSITORIES = {
     "mozilla-openh264": "fedora_cisco_openh264",
     "librewolf": "librewolf",
     "steam": "rpmfusion_nonfree_steam",
-    "xorg-x11-drv-nvidia": "rpmfusion_nonfree_nvidia",
-    "akmod-nvidia-open": "rpmfusion_nonfree_nvidia",
-    "xorg-x11-drv-nvidia-cuda": "rpmfusion_nonfree_nvidia",
+    "xorg-x11-drv-nvidia": "rpmfusion_nonfree",
+    "akmod-nvidia": "rpmfusion_nonfree",
+    "xorg-x11-drv-nvidia-cuda": "rpmfusion_nonfree",
     "codium": "vscodium",
     "hyprland": "copr_hyprland",
     "vigil": "copr_vigil",
@@ -330,11 +326,6 @@ PACKAGE_REPOSITORIES = {
     "belleve-invis-iosevka-fonts": "terra",
     "zed": "terra",
     "zed-cli": "terra",
-    "sway-audio-idle-inhibit": "terra",
     "SwayOSD": "terra",
-    "walker": "terra",
-    "elephant": "terra",
-    "elephant-desktopapplications": "terra",
-    "elephant-files": "terra",
     "uwsm": "terra",
 }

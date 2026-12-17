@@ -6,7 +6,7 @@ import unittest
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock, patch
 
-from packages.packages import FONTS, NVIDIA_BUILD_PACKAGES
+from packages.packages import FONTS, NVIDIA, NVIDIA_BUILD_PACKAGES
 
 
 class SelectionTests(unittest.TestCase):
@@ -89,3 +89,12 @@ class SelectionTests(unittest.TestCase):
                 )
                 packages = [p for call in install.call_args_list for p in call.kwargs["packages"]]
                 self.assertEqual(set(NVIDIA_BUILD_PACKAGES).issubset(packages), vendor == "NVIDIA")
+
+    def test_nvidia_is_upgraded_after_enabling_its_repository(self):
+        install, _ = self.run_module(
+            "modules/hardware.py",
+            {},
+            gpu="01:00.0 VGA compatible controller: NVIDIA",
+        )
+        driver = next(call for call in install.call_args_list if call.kwargs["packages"] == NVIDIA)
+        self.assertTrue(driver.kwargs["latest"])
