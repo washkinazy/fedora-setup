@@ -45,9 +45,9 @@ REPOS = {
         "kind": "copr",
         "copr": "lionheartp/Hyprland",
     },
-    "copr_vigil": {
+    "copr_wayland-utils": {
         "kind": "copr",
-        "copr": "washkinazy/vigil",
+        "copr": "washkinazy/wayland-utils",
     },
     "vscodium": {
         "kind": "commands",

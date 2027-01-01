@@ -125,13 +125,9 @@ NVIDIA_BUILD_PACKAGES = ["kernel-devel-matched", "akmods"]
 
 
 WAYLAND_WM_COMMON = [
-    "uwsm",
-    "gtklock",
-    "SwayOSD",
     "mako",
     "waybar",
     "python3-waypaper",
-    "swaybg",
     "flameshot",
     "fuzzel",
     "fd-find",
@@ -141,18 +137,22 @@ WAYLAND_WM_COMMON = [
     "xdg-user-dirs-gtk",
     "brightnessctl",
     "playerctl",
-    # Qt/GTK application theming (currently managed via plasma and env definition.)
-    # "qt6ct",
-    # "qt5ct",
     "gammastep-indicator",
-    "pavucontrol-qt",
+    "pavucontrol",
+    "nm-connection-editor",
+    "blueman-manager",
+    # Portals for various functionality in each of the wayland compositor installs.
+    "xdg-desktop-portal-gnome",
+    # "xdg-desktop-portal-kde",
+    # Session tools from my copr.
+    "vigil",
+    "deskpaper",
+    "gtk-look",
+    "rail",
+    "waytumbler",
+    "waynotice",
 ]
 
-NOCTALIA = [
-    "noctalia",
-    "ddcutil",
-    "upower",
-]
 
 KDE = ["@kde-desktop"]
 GNOME = ["@gnome-desktop"]
@@ -161,9 +161,7 @@ COSMIC = ["@cosmic-desktop"]
 NIRI = [
     "niri",
     "xwayland-satellite",
-    "xdg-desktop-portal-gnome",
     *WAYLAND_WM_COMMON,
-    *NOCTALIA,
 ]
 
 
@@ -176,7 +174,6 @@ HYPRLAND = [
     "hyprland-guiutils",
     "xwaylandvideobridge",
     *WAYLAND_WM_COMMON,
-    *NOCTALIA,
 ]
 
 
@@ -186,9 +183,15 @@ DESKTOP_APPS = [
     "kitty",
     "fish",
     # File manager and extensions
-    "dolphin",
-    "dolphin-plugins",
-    "ark",
+    # Potentially retiring Dolphin.
+    # "dolphin",
+    # "dolphin-plugins",
+    # "ark",
+    "Thunar",
+    "thunar-archive-plugin",
+    "thunar-volman",
+    "thunar-media-tags-plugin",
+    "xarchiver",
     "ffmpegthumbs",
     "kdegraphics-thumbnailers",
     "gnome-disk-utility",
@@ -200,11 +203,17 @@ DESKTOP_APPS = [
     "perl-Image-ExifTool",
     "par2cmdline",
     # Media & viewers & editors
-    "okular",
-    "kate",
-    "kwrite",
-    "kcalc",
-    "gwenview",
+    # The commented out set are QT apps. Commented out in favor of non QT.
+    # "okular",
+    # "kate",
+    # "kwrite",
+    # "kcalc",
+    # "gwenview",
+    "xed",
+    "xreader",
+    "ristretto",
+    "galculator",
+    "",
     # "zathura",
     # "zathura-pdf-poppler",
     # "mousepad",
@@ -219,8 +228,6 @@ DESKTOP_APPS = [
     "vlc",
     "rawtherapee",
     "darktable",
-    # Session tools
-    "vigil",
 ]
 
 SLACK_RPM_URL = "https://slack.com/api/desktop.latestRelease?arch=x64&variant=rpm&redirect=true"
@@ -312,7 +319,7 @@ PACKAGE_REPOSITORIES = {
     "xorg-x11-drv-nvidia-cuda": "rpmfusion_nonfree",
     "codium": "vscodium",
     "hyprland": "copr_hyprland",
-    "vigil": "copr_vigil",
+    "vigil": "copr_wayland-utils",
     "python3-waypaper": "terra",
     "xdg-desktop-portal-hyprland": "copr_hyprland",
     "hyprshutdown": "copr_hyprland",
@@ -326,6 +333,4 @@ PACKAGE_REPOSITORIES = {
     "belleve-invis-iosevka-fonts": "terra",
     "zed": "terra",
     "zed-cli": "terra",
-    "SwayOSD": "terra",
-    "uwsm": "terra",
 }
