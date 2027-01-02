@@ -14,6 +14,7 @@ host_data = {
     "desktop_environments": {
         "niri": False,
         "hyprland": True,
+        "umbriel": False,
         "kde": True,
         "cosmic": False,
         "gnome": False,

@@ -70,10 +70,9 @@ install their own applications.
 
 Application defaults, URL handlers, and desktop/session settings belong in chezmoi.
 
-Wayland compositors (Niri, Hyprland) share a single desktop shell — **Noctalia** — rather
-than a collection of separate bar/launcher/notification daemons. Enable either or both via
-`desktop_environments` in `inventory.py`. The hypr* stack comes from the
-`lionheartp/Hyprland` COPR.
+Select any combination of Niri, Hyprland, and Umbriel with the `niri`,
+`hyprland`, and `umbriel` keys under `desktop_environments` in `inventory.py`.
+Each selection installs the compositor and shared Wayland utilities.
 
 ## Selections
 
@@ -83,6 +82,7 @@ preferred software; individual applications do not have inventory switches.
 
 - Development includes VSCodium, Zed, CLI tools, containers, and virtualization.
 - Fonts always include the selected Nerd Fonts.
+- Icons and themes are installed on every run. Tela and Fluent come from Terra.
 - A nonempty `storage_mounts` list enables CIFS support and network automounts.
 - `local_mounts` defines local mounts; absent device UUIDs are skipped.
 - NVIDIA hardware detection selects the driver and its kernel build prerequisites.
@@ -138,7 +138,7 @@ without upgrading it.
   Existing drivers and the old CUDA repository must be removed manually before migration.
 - Development selects VSCodium from its repository and Zed from Terra.
 - Hyprland selects its COPR. Niri itself comes from Fedora.
-- Wayland sessions select `uwsm` from Terra.
+- Umbriel selects the compositor and its XDG desktop portal from Terra.
 - The default font selection requires Terra.
 - Gaming selects native `steam` and the `rpmfusion-nonfree-steam` repository
   supplied by `fedora-workstation-repositories`. Steam is not selected as a Flatpak.
@@ -177,8 +177,9 @@ Secret portal preferences in the dotfiles use `oo7-portal;gnome-keyring;`.
 Fedora 44 installs GNOME Keyring and its PAM module; Fedora 45+ selects
 `oo7-daemon`, `oo7-portal`, and `pam_oo7`. Portal fallback selects an available
 backend; it does not migrate secrets or retry failed requests through another backend.
-Niri and Hyprland use `mate-polkit`, started by their dotfiles through
-`wm-polkit-agent.service`. COSMIC keeps its own authentication agent.
+Niri, Hyprland, and Umbriel selections install `mate-polkit`. Niri and
+Hyprland start it through `wm-polkit-agent.service` in the dotfiles. COSMIC
+uses its own authentication agent.
 
 ## Validation
 

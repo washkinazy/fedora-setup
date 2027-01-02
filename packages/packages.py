@@ -82,6 +82,18 @@ FLATPAK_MANAGEMENT = [
     "io.github.flattool.Warehouse",
 ]
 
+# --- Icons and themes ---
+
+
+ICONS_AND_THEMES = [
+    "tela-icon-theme",
+    "fluent-icon-theme",
+    "fluent-theme",
+    "papirus-icon-theme",
+    "material-design-dark",
+]
+
+
 # --- Multimedia codecs ---
 
 
@@ -125,9 +137,6 @@ NVIDIA_BUILD_PACKAGES = ["kernel-devel-matched", "akmods"]
 
 
 WAYLAND_WM_COMMON = [
-    "mako",
-    "waybar",
-    "python3-waypaper",
     "flameshot",
     "fuzzel",
     "fd-find",
@@ -173,6 +182,13 @@ HYPRLAND = [
     "hyprsunset",
     "hyprland-guiutils",
     "xwaylandvideobridge",
+    *WAYLAND_WM_COMMON,
+]
+
+
+UMBRIEL = [
+    "umbriel",
+    "xdg-desktop-portal-umbriel",
     *WAYLAND_WM_COMMON,
 ]
 
@@ -326,6 +342,11 @@ PACKAGE_REPOSITORIES = {
     "hyprlauncher": "copr_hyprland",
     "hyprsunset": "copr_hyprland",
     "hyprland-guiutils": "copr_hyprland",
+    "tela-icon-theme": "terra",
+    "fluent-icon-theme": "terra",
+    "fluent-theme": "terra",
+    "umbriel": "terra",
+    "xdg-desktop-portal-umbriel": "terra",
     "firacode-nerd-fonts": "terra",
     "cascadiacode-nerd-fonts": "terra",
     "jetbrainsmono-nerd-fonts": "terra",
